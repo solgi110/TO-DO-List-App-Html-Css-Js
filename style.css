@@ -1,0 +1,134 @@
+ body {
+   background-color: rgb(161, 91, 227);
+   width: 100%;
+ }
+
+ button,
+ input {
+
+   background: none;
+   color: white;
+   border: 1px solid rgb(0, 0, 0);
+   padding: 10px;
+   border-radius: 10px;
+ }
+
+ section .container {
+
+   width: 100%;
+ }
+
+ input {
+   width: 100%;
+ }
+
+ button {
+   cursor: pointer;
+ }
+
+ ::placeholder {
+   color: rgba(240, 248, 255, 0.59);
+
+ }
+
+ .form-input,
+ .secon-form {
+   width: 100%;
+   display: flex;
+   gap: 5px;
+
+ }
+
+ .hideSection,
+ .firstSection {
+   display: block;
+   margin: 0 auto;
+   width: 100%;
+
+ }
+
+ .container {
+   width: 100%;
+   display: block;
+   margin: 0 auto;
+   text-align: center;
+   margin-top: 4rem;
+   overflow: hidden;
+   box-sizing: border-box;
+ }
+
+ .container .hideSection {
+   opacity: 0;
+   margin-top: 800px;
+   pointer-events: none;
+ }
+
+ .container .hideSection.open {
+   opacity: 1;
+   transform: translateY(-300px);
+   transition: all 0.4s ease;
+   pointer-events: auto;
+ }
+
+ .textAlarm {
+   color: rgb(117, 35, 0);
+   font-size: 25px;
+   margin-top: 10px;
+ }
+
+ @media screen and (max-width:1000px) {
+
+   .container {
+     width: 70%;
+   }
+ }
+
+ @media screen and (max-width:600px) {
+
+   .container {
+     width: 90%;
+   }
+ }
+
+ @media screen and (min-width:1001px) {
+
+   .container {
+     width: 40%;
+   }
+ }
+
+ .todoItem {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   border: 1px solid rgb(0, 0, 0);
+   width: 100%;
+   border-radius: 10px;
+   margin-top: 2rem;
+   border-right: 1px solid black;
+
+ }
+
+ .todoItem span {
+   text-indent: 5px;
+   font-size: 18px;
+   text-align: start;
+   margin-right: 2px;
+   border: none;
+   width: 90%;
+   color: rgba(240, 248, 255, 0.664);
+ }
+
+ .todoItem button {
+   margin: 1px;
+   margin-right: 5px;
+   cursor: pointer;
+ }
+
+ .todoItem .edith-btn {
+   background-color: green;
+ }
+
+ .todoItem .delet-btn {
+   background-color: red;
+ }
