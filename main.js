@@ -6,7 +6,12 @@ const textAlarm = document.querySelector('.textAlarm');
 const searchInput = document.querySelector('.todoInput')
 const toDoPlace = document.querySelector('.to-Do-List')
 const secondInput = document.querySelector('.hideInput')
-const seconSection=document.querySelector('.hideSection')
+const seconSection = document.querySelector('.hideSection')
+const container = document.querySelector('.container')
+const modal = document.querySelector('.modal')
+const addEdithButton = document.querySelector('.add-btn')
+
+
 
 let toDoList = JSON.parse(localStorage.getItem('todo')) || [];
 
@@ -24,13 +29,11 @@ addButton.addEventListener('click', (e) => {
     searchInput.value = '';
 
     renderDisplay(value)
-    console.log(toDoList);
     savelocal()
 
   } else { return }
 
 })
-
 
 const renderDisplay = (value) => {
   toDoPlace.innerHTML = "";
@@ -39,6 +42,7 @@ const renderDisplay = (value) => {
 
     const showDom = document.createElement('div')
     showDom.classList = 'todoItem';
+
 
     showDom.innerHTML = `
     
@@ -60,33 +64,34 @@ const deletButton = (it) => {
 
   const index = it.dataset.index
 
-  console.log(index);
-
   if (toDoList !== 0) {
-
     toDoList.splice(index, 1)
     savelocal()
     renderDisplay()
   }
-
 }
+
 
 const edithButton = (its) => {
-
-  console.log("edith clicked");
-  
-  seconSection.classList.add('open')
+  seconForm.classList.add('open');
+  modal.classList.add('mod');
   const index = its.dataset.index;
-
-
-
-
-
-
-
-
-
-
-
-
+  secondInput.value = toDoList[index];
+  secondInput.dataset.index = index;
+  secondInput.focus()
 }
+
+seconForm.addEventListener('submit', (e) => {
+  e.preventDefault()
+  seconForm.classList.remove('open');
+  modal.classList.remove('mod');
+  const index = secondInput.dataset.index;
+  toDoList[index] = secondInput.value
+
+
+  if (secondInput.value === "") return;
+
+  savelocal()
+  renderDisplay()
+
+})

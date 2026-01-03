@@ -57,23 +57,41 @@
    box-sizing: border-box;
  }
 
- .container .hideSection {
+ .secon-form {
    opacity: 0;
-   margin-top: 800px;
+   position: fixed;
+   left: 50%;
+   top: 50%;
+   transform: translate(-50%, 50%);
    pointer-events: none;
  }
 
- .container .hideSection.open {
+ .hideSection .secon-form.open {
    opacity: 1;
-   transform: translateY(-300px);
+   transform: translate(-50%, -50%);
    transition: all 0.4s ease;
    pointer-events: auto;
+   z-index: 999 !important;
  }
+
 
  .textAlarm {
    color: rgb(117, 35, 0);
-   font-size: 25px;
+   font-size: 16px;
    margin-top: 10px;
+ }
+
+ .modal.mod {
+   background: rgba(0, 0, 0, 0.577);
+   inset: 0;
+   position: fixed;
+   z-index: 1;
+   backdrop-filter: blur(5px);
+ }
+
+ .secon-form .hideInput,
+ .add-edith {
+   border: 2px solid white;
  }
 
  @media screen and (max-width:1000px) {
@@ -81,18 +99,32 @@
    .container {
      width: 70%;
    }
+
+   .secon-form {
+     width: 70%;
+   }
  }
 
  @media screen and (max-width:600px) {
 
-   .container {
+   .container,
+   .secon-form {
      width: 90%;
    }
+
+   .secon-form {
+     width: 90%;
+   }
+
  }
 
  @media screen and (min-width:1001px) {
 
    .container {
+     width: 40%;
+   }
+
+   .secon-form {
      width: 40%;
    }
  }
